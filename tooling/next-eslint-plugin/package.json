@@ -1,6 +1,6 @@
 {
   "name": "@next/eslint-plugin-next",
-  "version": "16.4.3-farhan.2",
+  "version": "16.4.3-farhan.3",
   "description": "ESLint plugin for Next.js. Local root-directory glob security patch; upstream rules unchanged.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -14,8 +14,8 @@
   ],
   "dependencies": {
     "@eslint-community/eslint-utils": "4.9.1",
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "14.0.9",
+    "minimatch": "11.0.12"
   },
   "private": true
 }

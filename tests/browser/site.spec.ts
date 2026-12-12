@@ -81,14 +81,17 @@ async function expectEvidenceLink(link: Locator, href: string) {
 function imagesForRoute(route: string): ProjectImage[] | undefined {
   if (articlesByRoute.has(route)) return undefined;
   if (route === "/" || route === "/work") {
-    return [aegisgraphRoute, tradeflowRoute, "/work/creditflow-qe"].map(
-      (projectRoute) => {
-        const preview = projectsByRoute.get(projectRoute)?.screenshots?.[0];
-        if (!preview)
-          throw new Error(`${projectRoute} needs its reviewed preview image`);
-        return preview;
-      },
-    );
+    return [
+      aegisgraphRoute,
+      "/work/creditops-ai",
+      tradeflowRoute,
+      "/work/creditflow-qe",
+    ].map((projectRoute) => {
+      const preview = projectsByRoute.get(projectRoute)?.screenshots?.[0];
+      if (!preview)
+        throw new Error(`${projectRoute} needs its reviewed preview image`);
+      return preview;
+    });
   }
   const project = projectsByRoute.get(route);
   return [

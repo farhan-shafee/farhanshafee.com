@@ -108,6 +108,24 @@ export const creditopsProject: Project = {
   technicalHighlights: [
     "Recorded playback makes no fresh model or MCP diagnostic calls; accepted assessments remain advisory and require human review.",
   ],
+  screenshots: [
+    {
+      src: "/projects/creditops-ai/showcase-entry.png",
+      alt: "CreditOps AI recorded synthetic showcase overview with three incident scenarios and human-review boundaries.",
+      width: 1440,
+      height: 1153,
+      caption:
+        "Historical source-repository capture of the recorded synthetic showcase entry, with no new model calls during playback. Not a current hosted-service health check.",
+    },
+    {
+      src: "/projects/creditops-ai/showcase-final-advisory.png",
+      alt: "CreditOps AI recorded synthetic FIX advisory assessment with cited observations, unresolved cause and human escalation.",
+      width: 1156,
+      height: 1422,
+      caption:
+        "Historical source-repository capture of the recorded FIX advisory: a supported failure condition, unresolved initiating cause and human review required. No execution or remediation is established.",
+    },
+  ],
   technologies: ["Python", "FastAPI", "MCP", "Next.js", "PostgreSQL"],
   website: "https://creditops.farhan-shafee.com",
   github: "https://github.com/farhan-shafee/creditops-ai",
