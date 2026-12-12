@@ -77,6 +77,16 @@ export const projectEvidenceBacklog: Record<string, ProjectEvidenceReview> = {
   "creditops-ai": {
     sources: [
       {
+        url: "https://github.com/farhan-shafee/creditops-ai/blob/866afcc7038faa2112cbff3348fe4e61cb98e5dd/docs/screenshots/showcase-entry.png",
+        supports:
+          "December 12, 2026 visual review: authentic historical synthetic showcase entry, copied without modification; Git blob f743d212969315a2d6bbce248f1d639f7b378617. Recorded mode and human-review disclosure are visible. Not a new hosted verification.",
+      },
+      {
+        url: "https://github.com/farhan-shafee/creditops-ai/blob/866afcc7038faa2112cbff3348fe4e61cb98e5dd/docs/screenshots/showcase-final-advisory.png",
+        supports:
+          "December 12, 2026 visual review: authentic historical recorded FIX advisory, copied without modification; Git blob b2caaaf4206d0f8100476744e2205023a6e063fe. Supported condition and unresolved cause are distinguished. Not a new hosted verification.",
+      },
+      {
         url: "https://github.com/farhan-shafee/creditops-ai/blob/main/docs/DEPLOYMENT.md",
         supports:
           "October 25, 2026 GitHub metadata confirms public source. Railway configuration and cutover/release records confirm Next.js, FastAPI and PostgreSQL with TLS, a restricted application role, off-volume backups and tested production-backup recovery. Both application services follow main without a commit pin; observed checkSuites=false does not provide a CI wait gate. Public recorded playback and human-review limitations remain unchanged. Earlier private-source observations below are historical.",

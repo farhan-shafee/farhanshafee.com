@@ -566,14 +566,19 @@ test("Work prioritizes four selected systems before four supporting security pro
     if (index > 0)
       assert.ok(position > html.indexOf(`href="/work/${order[index - 1]}"`));
   }
-  assert.equal(html.match(/<img\b/g)?.length, 3);
+  assert.equal(html.match(/<img\b/g)?.length, 4);
   assert.deepEqual(
     getFeaturedProjects().map(({ slug }) => slug),
     order.slice(0, 4),
     "Homepage selection preserves the four primary projects; Work carries the complete set",
   );
   assert.match(html, /id="security-engineering"/);
-  for (const slug of ["aegisgraph", "tradeflow", "creditflow-qe"]) {
+  for (const slug of [
+    "aegisgraph",
+    "creditops-ai",
+    "tradeflow",
+    "creditflow-qe",
+  ]) {
     const project = getPublicProjects().find((entry) => entry.slug === slug);
     assert.ok(project?.screenshots?.[0]);
     assert.ok(html.includes(project.screenshots[0].src.replace(/\//g, "%2F")));
@@ -780,10 +785,24 @@ test("engineering case studies contain reviewed content and architecture evidenc
     } else if (slug === "tradeflow") {
       assert.equal(project.screenshots?.length, 2);
     } else {
-      assert.equal(
-        project.screenshots,
-        undefined,
-        "Recorded CreditOps evidence is linked without fabricated images",
+      assert.deepEqual(
+        project.screenshots?.map((image) => [
+          image.src,
+          image.width,
+          image.height,
+        ]),
+        [
+          ["/projects/creditops-ai/showcase-entry.png", 1440, 1153],
+          ["/projects/creditops-ai/showcase-final-advisory.png", 1156, 1422],
+        ],
+      );
+      assert.ok(
+        project.screenshots?.every(
+          (image) =>
+            /historical/i.test(image.caption) &&
+            /recorded/i.test(image.caption),
+        ),
+        "CreditOps screenshots retain historical recorded-playback provenance",
       );
     }
     const html = render(project);

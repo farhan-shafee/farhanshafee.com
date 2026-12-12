@@ -1,10 +1,10 @@
 # Local Next.js lint plugin security patch
 
-This private package starts from the authenticated npm tarball for `@next/eslint-plugin-next@16.4.3`. Its local version is `16.4.3-farhan.2`; it is maintained in this repository and is not an official Next.js release.
+This private package starts from the authenticated npm tarball for `@next/eslint-plugin-next@16.4.3`. Its local version is `16.4.3-farhan.3`; it is maintained in this repository and is not an official Next.js release.
 
-The upstream `fast-glob` dependency pulls in `micromatch` and the unpatched `braces` package flagged by GHSA-vfj7-8cjw-p6xm. The only upstream `fast-glob` consumer is `dist/utils/get-root-dirs.js`. This patch replaces that helper's implementation with `glob@14.0.2` and `minimatch@11.0.1`, preserving directory-only matching, symlink traversal, original relative/absolute root representations, explicit trailing separators, input-array order and empty/missing input behavior.
+The upstream `fast-glob` dependency pulls in `micromatch` and the unpatched `braces` package flagged by GHSA-vfj7-8cjw-p6xm. The only upstream `fast-glob` consumer is `dist/utils/get-root-dirs.js`. This patch replaces that helper's implementation with `glob@14.0.9` and `minimatch@11.0.12`, preserving directory-only matching, symlink traversal, original relative/absolute root representations, explicit trailing separators, input-array order and empty/missing input behavior.
 
-The November 4 dependency refresh addresses glob GHSA-3g3m-2fjr-6pw4 and minimatch GHSA-g3hv-75wg-m249. The root manifest also scopes minimatch 11.0.1 to @typescript-eslint/typescript-estree. The original custom helper and authenticated upstream rule bytes remain unchanged; the full dependency audit stays enabled.
+The November 4 dependency refresh addresses glob GHSA-3g3m-2fjr-6pw4 and minimatch GHSA-g3hv-75wg-m249. That historical refresh also scoped minimatch 11.0.1 to @typescript-eslint/typescript-estree. The December 12 refresh pins glob 14.0.9 and minimatch 11.0.12 in the local package, updates the TypeScript ESLint minimatch override to 11.0.12, and scopes cross-spawn 7.1.2 to ESLint. It addresses the newly reported glob, minimatch and cross-spawn advisories without replacing the existing lint configuration. The original custom helper and authenticated upstream rule bytes remain unchanged; the full dependency audit stays enabled.
 
 Regression cases also cover literal brackets in checkout names, singleton character classes, zero-segment terminal globstars and static bases after brace expansion. Matching is relative to a literal traversal base so checkout names cannot accidentally become glob syntax.
 

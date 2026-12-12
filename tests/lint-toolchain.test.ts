@@ -246,6 +246,25 @@ test("the resolved project lock contains none of the vulnerable glob dependency 
   );
 });
 
+test("December toolchain security pins resolve to the reviewed package versions", () => {
+  const lock = JSON.parse(
+    readFileSync(path.join(repo, "package-lock.json"), "utf8"),
+  );
+  for (const [name, expected] of Object.entries({
+    "@next/eslint-plugin-next": "16.4.3-farhan.3",
+    glob: "14.0.9",
+    minimatch: "11.0.12",
+    "cross-spawn": "7.1.2",
+  })) {
+    assert.equal(lock.packages["node_modules/" + name]?.version, expected);
+  }
+  assert.equal(
+    lock.packages["node_modules/@next/eslint-plugin-next"]?.dependencies
+      .minimatch,
+    "11.0.12",
+  );
+});
+
 test("all upstream Next lint rules and configuration code remain byte-for-byte intact", () => {
   const upstream = JSON.parse(
     readFileSync(
